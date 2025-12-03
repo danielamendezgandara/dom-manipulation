@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de Tareas Interactiva</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="contenedor">
+    <header>
+      <h1>📝 Lista de Tareas</h1>
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-number" id="total-tareas">0</span>
+          <span>Total</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number" id="tareas-completadas">0</span>
+          <span>Completadas</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number" id="tareas-pendientes">0</span>
+          <span>Pendientes</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Barra superior: búsqueda + modo oscuro/claro -->
+    <div class="barra-superior">
+      <input
+        type="text"
+        id="input-busqueda"
+        placeholder="Buscar tareas por texto o categoría..."
+      >
+      <button type="button" class="btn btn-secundario" id="btn-tema">
+        Modo oscuro
+      </button>
+    </div>
+
+    <!-- Formulario agregar tarea + categoría -->
+    <form class="formulario-agregar" id="form-agregar">
+      <div class="form-group">
+        <input
+          type="text"
+          id="input-tarea"
+          placeholder="Escribe una nueva tarea..."
+          maxlength="100"
+        >
+        <input
+          type="text"
+          id="input-categoria"
+          placeholder="Categoría (opcional)..."
+          maxlength="30"
+        >
+        <button type="submit" class="btn btn-primary" id="btn-agregar">
+          Agregar
+        </button>
+      </div>
+      <button
+        type="button"
+        class="btn btn-danger"
+        id="btn-limpiar-completadas"
+        style="display: none;"
+      >
+        Limpiar Completadas
+      </button>
+    </form>
+
+    <!-- Filtros -->
+    <div class="filtros">
+      <button class="filtro-btn active" data-filtro="todas">Todas</button>
+      <button class="filtro-btn" data-filtro="pendientes">Pendientes</button>
+      <button class="filtro-btn" data-filtro="completadas">Completadas</button>
+    </div>
+
+    <!-- Acciones de persistencia -->
+    <div class="acciones-secundarias">
+      <button type="button" class="btn btn-secundario" id="btn-exportar-json">
+        Exportar JSON
+      </button>
+      <button type="button" class="btn btn-secundario" id="btn-exportar-csv">
+        Exportar CSV
+      </button>
+    </div>
+
+    <!-- Lista de tareas -->
+    <div class="lista-tareas" id="lista-tareas">
+      <div class="empty-state">
+        <h3>¡No hay tareas!</h3>
+        <p>Agrega tu primera tarea usando el formulario de arriba.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
